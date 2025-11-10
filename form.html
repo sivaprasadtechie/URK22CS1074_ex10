@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Direct Sale</title>
+    <style>
+    .error {
+        color: red;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+    .center {
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            margin-top: 20px;
+        
+    }
+    button {
+            margin: 20px;
+            padding: 10px;
+            background-color: #4CAF50; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+    }
+     button:hover {
+            background-color: #45a049; /* Darker green on hover */
+    }
+    img {
+            max-width: 300px; 
+            max-height: 300px; 
+            margin-top: 20px; 
+            border: 2px solid #4CAF50; 
+            border-radius: 5px; 
+            display: none; 
+    }
+    .center-link {
+            text-align: center;
+        }
+   
+ 
+
+    </style>
+</head>
+<body style="background-color: cornsilk">
+    <table width="95%" align="center">
+        <tr>
+            <td align="center" colspan="2">
+                <h1>FARMER DIRECT SALE</h1>
+                <hr>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2">
+                <a href="home.html">Home</a> |
+                <a href="form.html">Registration Form</a>
+            </td>
+        </tr>
+    </table>
+
+    <fieldset>
+        <legend align="center">Order Form</legend>
+        <form id="farmerForm" action="/submit-form" method="POST" enctype="multipart/form-data">
+            <table align="center">
+                <tr>
+                    <td>Name:</td>
+                    <td><input type="text" id="name" placeholder="Enter your name" required></td>
+                </tr>
+                <tr>
+                    <td>Product ID:</td>
+                    <td><input type="text" id="productId" placeholder="ID-231-123-533" required></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="password" id="password" placeholder="*******" required></td>
+                </tr>
+                <tr>
+                    <td>Age:</td>
+                    <td><input type="number" id="age" placeholder="Enter your age" required></td>
+                </tr>
+                <tr>
+                    <td>Mobile Number:</td>
+                    <td><input type="text" id="mobile" placeholder="Enter Mobile Number" required></td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" id="email" placeholder="Enter Email ID" required></td>
+                </tr>
+                <tr>
+                    <td>Shipping:</td>
+                    <td>
+                        <input type="radio" name="shipping" value="Local" required>Local
+                        <input type="radio" name="shipping" value="International" required>International
+                    </td>
+                </tr>
+                <tr>
+                    <td>Shipping Address:</td>
+                    <td><textarea id="address" rows="5" cols="25" required></textarea></td>
+                </tr>
+                <tr>
+                    <td>Payment Method:</td>
+                    <td>
+                        <input type="checkbox" name="payment" value="COD">COD
+                        <input type="checkbox" name="payment" value="UPI">UPI
+                        <input type="checkbox" name="payment" value="CreditCard">Credit Card
+                    </td>
+                </tr>
+                <tr>
+                    <td>Select Product Category:</td>
+                    <td>
+                        <select id="category" >
+                            <option value="">-- Select a Category --</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Dairy">Dairy Products</option>
+                            <option value="Grains">Grains</option>
+                            <option value="Other">Other Produce</option>
+                        </select>
+                    </td>
+                </tr>
+                      
+
+                <tr>
+                    <td>Upload Payment Receipt:</td>
+                    <td>
+                        <input type="file" id="receipt" accept="image/*" onchange="previewImage(event)">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <img id="imagePreview" src="" alt="Receipt Preview">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <span class="error" id="errorMessage"></span><br>
+                        <input type="submit" value="Submit">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </fieldset>
+    <div class="center">
+        <button onclick="randomTip()">Get Farming Tip</button>
+    </div>
+    <p id="farmingTip" align="center" ></p>
+    <p class="center-link"><a href="/view-all-users">View All User Details</a></p>
+
+    
+    <script src="formscript.js"></script>
+
+</body>
+</html>
